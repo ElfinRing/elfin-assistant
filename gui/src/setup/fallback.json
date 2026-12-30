@@ -1,0 +1,69 @@
+[
+ {
+  "id": "ru",
+  "name": "Русский",
+  "locale": {
+   "web": "ru-RU"
+  },
+  "setup": {
+   "fallback_locales": [
+    "be",
+    "kk",
+    "ky",
+    "uz",
+    "tg",
+    "hy",
+    "az",
+    "tk"
+   ]
+  }
+ },
+ {
+  "id": "en",
+  "name": "English",
+  "locale": {
+   "web": "en-US",
+   "decimal": "."
+  },
+  "setup": {
+   "default": true
+  },
+  "strings": {
+   "setup": {
+    "{0} ГБ": "{0} GB",
+    "{0} КБ": "{0} KB",
+    "{0} МБ": "{0} MB",
+    "Автономный интеллект рабочего стола. Локально. Приватно. Умно. Автономно.": "Autonomous Desktop Intelligence. Local. Private. Intelligent. Autonomous.",
+    "Будут распакованы файлы установщика. {0}": "Setup files will be unpacked. {0}",
+    "Версия {0}": "Version {0}",
+    "Выберите язык установки и программы. Позже его можно сменить в настройках.": "Choose the language for setup and the app. You can change it later in Settings.",
+    "Далее": "Next",
+    "Для распаковки укажите пустую или новую папку.": "Specify an empty or new folder to unpack to.",
+    "Добро пожаловать в ELFIN": "Welcome to ELFIN",
+    "Закрыть": "Close",
+    "Запускаю установщик…": "Starting setup…",
+    "Код ошибки Windows: {0}.": "Windows error code: {0}.",
+    "Лицензия": "License",
+    "Лицензия Apache 2.0. Сторонние компоненты и модели распространяются на условиях своих лицензий.": "Apache 2.0 license. Third-party components and models are distributed under their own licenses.",
+    "На диске закончилось место.": "The disk is out of space.",
+    "На диске не хватает места, чтобы распаковать установщик.": "There isn't enough disk space to unpack the installer.",
+    "Не удалось продолжить": "Can't continue",
+    "Не удалось распаковать {0}.": "Couldn't unpack {0}.",
+    "Неизвестный язык '{0}'. Доступны: {1}": "Unknown language '{0}'. Available: {1}",
+    "Нет доступа к папке или файлу.": "Access to the folder or file was denied.",
+    "Отмена": "Cancel",
+    "Папка не найдена.": "The folder wasn't found.",
+    "Повторить": "Retry",
+    "Подготовка к установке": "Preparing setup",
+    "Распаковка отменена.": "Unpacking was cancelled.",
+    "Распаковываю файлы установщика…": "Unpacking setup files…",
+    "Сверяю SHA-256…": "Verifying SHA-256…",
+    "Сторонние компоненты": "Third-party components",
+    "Установка Элфина": "Elfin Setup",
+    "Установочный файл повреждён. Скачайте его заново.": "The setup file is damaged. Download it again.",
+    "Файл занят другой программой.": "The file is in use by another program.",
+    "Файлов: {0}": "Files: {0}"
+   }
+  }
+ }
+]

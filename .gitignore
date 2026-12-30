@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Rust and build output
+/gui/target/
+/gui/target-*/
+/gui/dist/
+/dist-package/
+/build/
+/dist/
+*.pdb
+*.exe
+*.dll
+/SHA256SUMS.txt
+
+# Downloaded components and models
+/vendor/
+/downloads/
+/models/
+/models-*/
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+*.partial
+*.part
+*.unverified
+
+# User data
+/secure/
+/memory/
+/skills/
+/documents/
+/reports/
+/runtime/
+/logs/
+/openjarvis-home/
+/artifacts/
+/gui/artifacts/
+/screenshots/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.dpapi
+*.wav
+
+# Per-install settings
+/config/*
+!/config/settings.toml
+!/config/openjarvis.toml
+!/config/profiles.json
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Archives and temporary files
+*.zip
+*.tmp
+*.bak
+
+# Editors and OS
+.idea/
+.vs/
+.vscode/
+.cursor/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store

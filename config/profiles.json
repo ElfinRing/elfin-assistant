@@ -1,0 +1,36 @@
+{
+  "fit": {
+    "ctx": 16384,
+    "threads": 6,
+    "threads_batch": 8,
+    "fit": "on",
+    "flash_attn": "auto"
+  },
+  "voice": {
+    "ctx": 14336,
+    "threads": 6,
+    "threads_batch": 8,
+    "fit": "off",
+    "ngl": 99,
+    "n_cpu_moe": 32,
+    "flash_attn": "auto"
+  },
+  "code": {
+    "ctx": 14336,
+    "threads": 6,
+    "threads_batch": 8,
+    "fit": "off",
+    "ngl": 99,
+    "n_cpu_moe": 24,
+    "flash_attn": "auto"
+  },
+  "vision": {
+    "ctx": 10240,
+    "threads": 6,
+    "threads_batch": 8,
+    "fit": "off",
+    "ngl": 99,
+    "n_cpu_moe": 36,
+    "flash_attn": "auto"
+  }
+}

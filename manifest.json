@@ -1,0 +1,262 @@
+{
+  "project": "elfin-local",
+  "created": "2026-12-28",
+  "python": "3.11.18",
+  "uv": {
+    "version": "0.14.0",
+    "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip",
+    "sha256": "4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f",
+    "size": 15809813
+  },
+  "llama_cpp": {
+    "tag": "b13747",
+    "commit": "6a1e889f7",
+    "asset": "llama-b13747-bin-win-vulkan-x64.zip",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13747/llama-b13747-bin-win-vulkan-x64.zip",
+    "sha256": "d59fc922d5e0a133ea489d1167b1887c5b1e890160aa5a9b499b4d7e013b6b62",
+    "size": 31199959
+  },
+  "openjarvis": {
+    "repo": "https://github.com/open-jarvis/OpenJarvis.git",
+    "commit": "5e15339ef6ff509e560296f92c62a61881e71bf5",
+    "archive": "https://codeload.github.com/open-jarvis/OpenJarvis/zip/5e15339ef6ff509e560296f92c62a61881e71bf5",
+    "archive_sha256": "7a69a804c52bdccf355aa95a7f7cf1c5f69e9c41e8436ef651bd35b791cf5186",
+    "archive_size": 44581954,
+    "version": "0.0.1.dev1+g5e15339ef",
+    "install": "uv sync --frozen --extra server --python 3.11"
+  },
+  "models": {
+    "vosk_small_ru": {
+      "url": "https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip",
+      "sha256": "961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4",
+      "size": 46236750,
+      "dir": "models/vosk/vosk-model-small-ru-0.22"
+    },
+    "piper_denis": {
+      "repo": "rhasspy/piper-voices",
+      "revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+      "files": [
+        {
+          "file": "ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx",
+          "path": "models/piper/ru_RU-denis-medium.onnx",
+          "size": 63221984,
+          "sha256": "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841"
+        },
+        {
+          "file": "ru/ru_RU/denis/medium/ru_RU-denis-medium.onnx.json",
+          "path": "models/piper/ru_RU-denis-medium.onnx.json",
+          "size": 6196,
+          "sha256": "5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb"
+        }
+      ]
+    },
+    "faster_whisper_small": {
+      "repo": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "files": [
+        {
+          "file": "config.json",
+          "path": "models/whisper/faster-whisper-small/config.json",
+          "size": 2370,
+          "sha256": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828"
+        },
+        {
+          "file": "model.bin",
+          "path": "models/whisper/faster-whisper-small/model.bin",
+          "size": 483546902,
+          "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+        },
+        {
+          "file": "tokenizer.json",
+          "path": "models/whisper/faster-whisper-small/tokenizer.json",
+          "size": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        },
+        {
+          "file": "vocabulary.txt",
+          "path": "models/whisper/faster-whisper-small/vocabulary.txt",
+          "size": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        }
+      ]
+    },
+    "ecapa": {
+      "repo": "speechbrain/spkrec-ecapa-voxceleb",
+      "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+      "files": [
+        {
+          "file": "config.json",
+          "path": "models/ecapa/config.json",
+          "size": 51,
+          "sha256": "15ff7afad09adec0936c31493a7397c13f855914f4579a8393fe82649778a664"
+        },
+        {
+          "file": "hyperparams.yaml",
+          "path": "models/ecapa/hyperparams.yaml",
+          "size": 1919,
+          "sha256": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41"
+        },
+        {
+          "file": "embedding_model.ckpt",
+          "path": "models/ecapa/embedding_model.ckpt",
+          "size": 83316686,
+          "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2"
+        },
+        {
+          "file": "classifier.ckpt",
+          "path": "models/ecapa/classifier.ckpt",
+          "size": 5534328,
+          "sha256": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535"
+        },
+        {
+          "file": "mean_var_norm_emb.ckpt",
+          "path": "models/ecapa/mean_var_norm_emb.ckpt",
+          "size": 1921,
+          "sha256": "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33"
+        },
+        {
+          "file": "label_encoder.txt",
+          "path": "models/ecapa/label_encoder.txt",
+          "size": 128619,
+          "sha256": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9"
+        }
+      ]
+    },
+    "silero": {
+      "mutable": true,
+      "note": "Silero публикует модель по постоянному адресу и может заменить файл. Новая версия принимается только с явного согласия.",
+      "files": [
+        {
+          "url": "https://models.silero.ai/models/tts/ru/v5_6_ru.pt",
+          "path": "models/silero/v5_6_ru.pt",
+          "size": 147664410,
+          "sha256": "04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e"
+        }
+      ]
+    },
+    "embeddings": {
+      "repo": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "files": [
+        {
+          "file": "onnx/model_quantized.onnx",
+          "path": "models/embeddings/multilingual-e5-small/model.onnx",
+          "size": 118308185,
+          "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+        },
+        {
+          "file": "tokenizer.json",
+          "path": "models/embeddings/multilingual-e5-small/tokenizer.json",
+          "size": 17082730,
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        }
+      ]
+    }
+  },
+  "llm_catalog": [
+    {
+      "id": "qwen4-35b",
+      "title": "Qwen4 35B-A3B Q4_K_P",
+      "repo": "HauhauCS/Qwen4-35B-A3B-Uncensored-HauhauCS-Aggressive",
+      "revision": "24b9937426729653074b43afb11431b125d31e70",
+      "main": true,
+      "moe": true,
+      "layers": 40,
+      "resident_mib": 21500,
+      "min_vram_mib": 11000,
+      "min_total_mib": 40000,
+      "model": {
+        "file": "Qwen4-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf",
+        "path": "models/abliterated/Qwen4-35B-A3B-Uncensored-HauhauCS-Aggressive-Q4_K_P.gguf",
+        "size": 44865336192,
+        "sha256": "586afb34a21116ebc7a56b3c6764ba186cdf70d7181f184e1c4bae3e9537ef16"
+      },
+      "mmproj": {
+        "file": "mmproj-Qwen4-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+        "path": "models/abliterated/mmproj-Qwen4-35B-A3B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+        "size": 899283968,
+        "sha256": "ba3a28c9ded5e058c794a6c1147c564061cfe696c2a4e15caa919c932e42084a"
+      }
+    },
+    {
+      "id": "qwen3.5-9b",
+      "title": "Qwen3.5 9B Q4_K_M",
+      "repo": "HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive",
+      "revision": "0a41c68809d375475f954be12ba7c40efa56c2a9",
+      "moe": false,
+      "layers": 32,
+      "resident_mib": 5366,
+      "min_vram_mib": 7500,
+      "min_total_mib": 12000,
+      "model": {
+        "file": "Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "path": "models/abliterated/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "size": 5627044224,
+        "sha256": "2ca636d9e81d3d23ca9b60c234fe185d30ec082eeba69ce770fdb0c76559a4f5"
+      },
+      "mmproj": {
+        "file": "mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+        "path": "models/abliterated/mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+        "size": 921704448,
+        "sha256": "05f662501f8bd45607b079723a3e238a4e888fd085a10a53f4057a0e250f6934"
+      }
+    },
+    {
+      "id": "qwen3.5-4b",
+      "title": "Qwen3.5 4B Q4_K_M",
+      "repo": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+      "revision": "c09cdbcdb1fefad6d335809d445621b5f5ba0c6e",
+      "moe": false,
+      "layers": 32,
+      "resident_mib": 2582,
+      "min_vram_mib": 3500,
+      "min_total_mib": 8000,
+      "cpu_min_ram_mib": 15000,
+      "model": {
+        "file": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "path": "models/abliterated/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "size": 2707513696,
+        "sha256": "79e28ecacf84e75b6056cf4059636d435aa9eb67795780f7b7dbc7d32a962741"
+      },
+      "mmproj": {
+        "file": "mmproj-Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+        "path": "models/abliterated/mmproj-Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+        "size": 675568768,
+        "sha256": "a1e32e86ea99aa7a56f3dcfe7e63c1d0be9439d31fd07087099f15bc0fda0f22"
+      }
+    },
+    {
+      "id": "qwen3.5-2b",
+      "title": "Qwen3.5 2B Q4_K_M",
+      "repo": "HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive",
+      "revision": "2bcf35c1ebf62c837c12c1aa90b578ff4717e831",
+      "moe": false,
+      "layers": 24,
+      "resident_mib": 1212,
+      "min_vram_mib": 0,
+      "min_total_mib": 0,
+      "cpu_min_ram_mib": 0,
+      "model": {
+        "file": "Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "path": "models/abliterated/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "size": 1270808032,
+        "sha256": "be3ccca13a9d1bc8b67165ea80bd103cd6151a37ad131183cc7ca388f78d9517"
+      },
+      "mmproj": {
+        "file": "mmproj-Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+        "path": "models/abliterated/mmproj-Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+        "size": 668226688,
+        "sha256": "a86ac75fbd9a11d1883c688969d88a11d3d24a729cc7e181833fd2e1b3865c9d"
+      }
+    }
+  ],
+  "tuned_hardware": {
+    "note": "Фиксированное размещение слоёв из config/profiles.json подобрано для этой видеокарты и этих моделей.",
+    "gpu_match": "RX 9070",
+    "min_vram_mib": 15000,
+    "model_match": [
+      "*Qwen4-35B-A3B*",
+      "*Qwen3.5-35B-A3B*"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+# Изолированная конфигурация OpenJarvis для этого проекта.
+# OPENJARVIS_HOME указывает на каталог openjarvis-home внутри проекта.
+# ${JARVIS_ROOT} подставляется при копировании в openjarvis-home/config.toml.
+
+[engine]
+default = "llamacpp"
+
+[engine.llamacpp]
+host = "http://127.0.0.1:8080"
+
+[intelligence]
+default_model = "jarvis35"
+preferred_engine = "llamacpp"
+temperature = 0.4
+max_tokens = 512
+
+[agent]
+default_agent = "simple"
+max_turns = 4
+tools = "think,web_search,memory_search,retrieval,file_read"
+context_from_memory = false
+system_prompt = "Ты Элфин, локальный помощник. Отвечай по-русски, на ты, кратко. Не предлагай облачные сервисы."
+
+[server]
+host = "127.0.0.1"
+port = 8000
+agent = "simple"
+model = "jarvis35"
+workers = 1
+
+[tools]
+enabled = "think,web_search,memory_search,retrieval,file_read"
+
+[tools.mcp]
+enabled = false
+
+[security]
+allowed_dirs = [
+  "${JARVIS_ROOT}/documents",
+  "${JARVIS_ROOT}/reports",
+  "${JARVIS_ROOT}/skills",
+]
+
+[analytics]
+enabled = false
+
+[telemetry]
+enabled = false
+
+[channel]
+enabled = false
+
+[learning]
+enabled = false
+
+[speech]
+backend = "faster-whisper"
+model = "small"
+device = "cpu"
+compute_type = "int8"
+tts_backend = "kokoro"

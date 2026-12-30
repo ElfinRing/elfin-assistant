@@ -1,0 +1,10 @@
+ELFIN (Executive Local Framework for Intelligent Navigation)
+Copyright 2026 Ilya Ring
+
+This product is licensed under the Apache License, Version 2.0. See LICENSE.
+
+Third-party components, including libraries and fonts built into elfin.exe and
+the programs and models downloaded by the installer (llama.cpp, OpenJarvis,
+Whisper, Vosk, Silero, Piper, Qwen and others), remain under their own licenses.
+
+License texts of third-party libraries and fonts are in THIRD-PARTY-NOTICES.txt.

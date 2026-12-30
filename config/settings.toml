@@ -1,0 +1,55 @@
+# Локальные настройки голосового клиента. Секреты сюда не пишутся.
+
+[server]
+llama_host = "127.0.0.1"
+llama_port = 8080
+jarvis_host = "127.0.0.1"
+jarvis_port = 8000
+model_alias = "jarvis35"
+
+[audio]
+sample_rate = 16000
+input_device = ""
+output_device = ""
+silence_ms = 900
+max_utterance_s = 20
+wake_words = ["элфин", "elfin"]
+
+[hotkeys]
+listen = "ctrl+shift+j"
+stop = "ctrl+shift+s"
+interrupt_tts = "ctrl+shift+x"
+
+[apps]
+cursor = ""
+onec = ""
+
+[search]
+# Относительные пути считаются от корня проекта.
+allowed_roots = ["documents", "reports"]
+
+[privacy]
+save_audio = false
+save_transcripts = false
+private_mode = false
+log_conversations = false
+
+[memory]
+enabled = true
+auto_extract = false
+
+[safety]
+dry_run = false
+confirm_timeout_s = 30
+# Запас на длинные задачи; раньше останавливает застой.
+max_gui_steps = 60
+max_gui_seconds = 600
+max_gui_stalls = 4
+watch_timeout_s = 900
+# Подтверждать каждое сообщение, набранное в окне Элфина. Меняется в настройках окна.
+# Запросы других программ подтверждаются всегда.
+confirm_text = false
+
+[vision]
+enabled_on_start = false
+exclude_windows = ["Credential", "Password", "1Password", "KeePass", "Bitwarden"]

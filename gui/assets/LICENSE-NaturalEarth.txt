@@ -1,0 +1,5 @@
+Natural Earth 110m land polygons
+Source: https://www.naturalearthdata.com/
+License: public domain
+File: ne_110m_land.geojson from Natural Earth vector
+Used locally to build land_mask.png. The map is not fetched at runtime.
