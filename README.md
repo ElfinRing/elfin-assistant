@@ -71,7 +71,7 @@ You choose the language of the interface, speech, and replies during setup and c
 
 Prefer the keyboard? All the main features are available through the text interface too.
 
-To dictate into another app, hold `Ctrl+Shift+D` by default, speak, and release the key. ELFIN recognizes speech locally and pastes the text into the focused window. Change the hotkey or switch to press-to-toggle in **Settings**. Dictation does not run assistant commands and does not save the transcript to chat or memory.
+To dictate into another app, hold `Ctrl+Shift+D` by default, speak, and release the key. ELFIN recognizes speech locally and pastes the text into the focused window. Change the hotkey or switch to press-to-toggle in **Settings**. Dictation does not run assistant commands, does not save the transcript to chat or memory, and does not paste into password windows, terminals, or other protected windows.
 
 ## 🤖 From conversation to action
 
@@ -126,7 +126,7 @@ Choose the mode in **Settings → Internet access**.
 
 | Mode | Behavior |
 |---|---|
-| **Offline** | Works without network access once the required components are installed. Web search, websites, cloud models, and the startup update check are off. |
+| **Offline** | Works without network access once the required components are installed. Web search, websites, cloud models, remote MCP servers, and the startup update check are off. Local MCP servers can still run. |
 | **On request** | The default. The internet is used only when you directly ask: to search, open a website, or download a file. |
 | **Auto search** | The assistant may search the web on its own when an answer needs current information. Files are downloaded only when you ask. |
 

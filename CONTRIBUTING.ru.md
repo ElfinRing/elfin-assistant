@@ -31,6 +31,7 @@
 | Elfin Memory | `memory.py`, `chat_memory.py`, `experience.py` |
 | Elfin Skills | `skills.py`, `gui\src\app\skills_page.rs` |
 | Elfin MCP | `mcp.py`, `gui\src\app\mcp_page.rs` |
+| Elfin Dictation | `dictation.py`, `gui\src\app\dictation.rs` |
 | Elfin Guard | `access.py`, `gate.py`, `peer.py`, `safety.py` |
 
 Внутренние имена вроде `jarvis_local`, `JARVIS_*` и псевдонима модели `jarvis35` остались от прежнего названия проекта. Многие комментарии в коде написаны по-русски.
@@ -114,6 +115,7 @@ cargo test --manifest-path gui\Cargo.toml
 - `config\local.json` (необязательный, в репозиторий не входит): `blocked_dirs`, `blocked_dirs_reason`, `blocked_windows`, `memory_projects` и `private_terms` — строки, которых не должно быть в пакете.
 - `config\updates.json`: `repo`, `check_on_start`, `skipped`.
 - `config\mcp-servers.json` (необязательно, не коммитится): описания серверов MCP без токенов. Токены лежат в `secure\mcp` и шифруются DPAPI.
+- Включение диктовки, горячая клавиша и режим удержания или переключения хранятся в `ui-prefs.json` рядом с клиентом.
 - Рабочие данные лежат в `runtime`, `memory`, `skills`, `secure` и `logs`.
 
 ## Сборка пакета

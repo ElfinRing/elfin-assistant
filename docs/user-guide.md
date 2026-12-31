@@ -40,7 +40,7 @@ Messages typed in the window run immediately. To confirm each one, turn on **Set
 
 Dictation is separate from assistant commands. Hold `Ctrl+Shift+D`, speak, and release the key. A small indicator shows that ELFIN is listening. Speech is recognized locally in the current ELFIN language, and the text is pasted into the window that has focus. The previous clipboard content is restored when Windows allows it.
 
-You can turn dictation off, change the hotkey, or switch to press-to-start and press-to-stop in **Settings**. Recording also stops if the key is released, dictation is turned off, or the recording reaches one minute. If there is no microphone or speech is not recognized, ELFIN shows an error and pastes nothing. Dictation does not paste into password windows, terminals, or other protected windows, and it cannot confirm a pending assistant action. In private mode the transcript is not saved to chat or memory.
+You can turn dictation off, change the hotkey, or switch to press-to-start and press-to-stop in **Settings**. Available hotkeys are `Ctrl+Shift+D`, `F8`, `Ctrl+Shift+F8`, and Right Ctrl. Recording also stops if the key is released, dictation is turned off, or the recording reaches one minute. If the Windows session is locked, there is no microphone, or speech is not recognized, ELFIN shows an error and pastes nothing. Dictation does not paste into password windows, password stores, terminals, 1C windows, system windows, or other protected windows, and it cannot confirm a pending assistant action. The transcript is not saved to chat or memory.
 
 The spoken command "dictate …" still asks for confirmation before the assistant types the given text.
 
@@ -108,9 +108,9 @@ Keys are encrypted with Windows DPAPI. Switch models with the button under the c
 
 ## MCP servers
 
-Add a server in **Settings > MCP**. Choose **Local command** and enter the program and arguments, or **HTTP address** for a remote server. An optional token is encrypted with Windows DPAPI and is not stored in the server list or logs.
+Add a server in **Settings > MCP**. Choose **Local command** and enter the program and arguments, or **HTTP address**. A server on this computer may use `http://`. A remote server needs `https://`. An optional token is encrypted with Windows DPAPI and is not stored in the server list or logs.
 
-After you save, ELFIN asks before the first connection, then shows whether the server connected and which tools it exposed. You can enable, disable, reconnect, and remove a server. A broken server does not stop the assistant or the built-in tools.
+After you save, ELFIN asks before the first connection, then shows whether the server connected and which tools it exposed. You can enable, disable, connect again, and remove a server. A broken server does not stop the assistant or the built-in tools.
 
 The model sees MCP tool names, descriptions, and schemas when the selected model supports tool calling. If the model cannot call tools, ELFIN says so and does not pretend a call happened. A remote tool, or a local tool that writes files, sends data, or otherwise looks risky, asks for confirmation. MCP tools are never approved in advance.
 

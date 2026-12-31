@@ -31,6 +31,16 @@ window that is already running. Servers stop when you fully exit; you can turn
 this off in Settings. The profile chosen in the Service section is remembered.
 You can also add your own GGUF model from disk there.
 To talk to the assistant, say "Elfin" followed by a command.
+To dictate into the focused window, hold Ctrl+Shift+D by default, speak,
+and release the key. Change the hotkey or the hold and toggle modes in
+Settings. Dictation does not run assistant commands and does not paste
+into password windows, terminals, or other protected windows.
+
+MCP
+In Settings > MCP you can add a local command or an HTTP address.
+A remote server needs https://. ELFIN asks before the first connection.
+Risky tool calls also ask for confirmation. In Offline mode, remote MCP
+servers are not started.
 
 Updates
 On startup, Elfin checks GitHub for a new version and shows the release notes.
@@ -41,8 +51,9 @@ To check manually, turn off the check, or change the source, open Service.
 Components
 Elfin Core runs commands, Elfin Agent handles actions and tools, Elfin Voice
 handles speech, Elfin Vision analyzes the screen, Elfin Memory keeps facts,
-Elfin Skills holds skills, Elfin Guard protects access, and Elfin HUD is the
-interface.
+Elfin Skills holds skills, Elfin MCP connects local and remote MCP servers,
+Elfin Dictation pastes recognized speech into the focused window, Elfin Guard
+protects access, and Elfin HUD is the interface.
 
 Access
 The Windows account used for installation becomes the owner.
