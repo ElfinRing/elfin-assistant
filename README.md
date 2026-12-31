@@ -48,6 +48,7 @@ And the best part: you don't have to send your data to the cloud for any of it. 
 | 🌐 **Internet access** | Look up current information and interact with websites when network access is allowed. |
 | ⏰ **Reminders and timers** | Create and manage reminders and set timers by voice. |
 | 🔐 **Owner recognition** | Enroll your voice to restrict who can run voice commands. |
+| ⌨️ **Dictation** | Hold a hotkey and speak: local recognition pastes the text into the window that currently has focus. |
 | ✨ **Its own interface** | Talk through the chat, the main window, or the assistant's floating orb. |
 
 ## 🎙️ Just say "Elfin"
@@ -68,6 +69,8 @@ You don't need to memorize command syntax or learn how to talk to a machine. Use
 You choose the language of the interface, speech, and replies during setup and can change it in **Settings → Language**. In Russian, the assistant answers to «Элфин».
 
 Prefer the keyboard? All the main features are available through the text interface too.
+
+To dictate into another app, hold `Ctrl+Shift+D` by default, speak, and release the key. ELFIN recognizes speech locally and pastes the text into the focused window. Change the hotkey or switch to press-to-toggle in **Settings**. Dictation does not run assistant commands and does not save the transcript to chat or memory.
 
 ## 🤖 From conversation to action
 

@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 VERSION = re.search(r'__version__ = "([^"]+)"', (ROOT / "src" / "jarvis_local" / "__init__.py").read_text("utf-8")).group(1)
 
 CORE = """__init__ __main__ access action_target agent_tools audio_io bridge chat_context chat_memory cloud_models
-code_exec commands connectors dispatch docs dpapi duplex embeddings experience gate gemini_race gui_exec
+code_exec commands connectors dictation dispatch docs dpapi duplex embeddings experience gate gemini_race gui_exec
 i18n learn llm llm_stream local_model logutil macros memory native_path openai_client paths peer quick safety schedule session skills
 speaker speaker_worker stt tasks tts ui_control ui_desktop ui_shapes vision wake webmod web_browse web_policy windows_ops winproc""".split()
 EXCLUDED_CORE = {"app", "bench", "confirm"}

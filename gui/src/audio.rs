@@ -122,6 +122,10 @@ impl MicMeter {
         self.enabled.load(Ordering::Relaxed)
     }
 
+    pub fn ready(&self) -> bool {
+        self._stream.is_some()
+    }
+
     pub fn level(&self) -> f32 {
         f32::from_bits(self.level_bits.load(Ordering::Relaxed))
     }

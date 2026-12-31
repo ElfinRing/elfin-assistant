@@ -35,6 +35,7 @@ Visual scenes: `command`, `chat`, `actions`, `chats`, `collapsed`, `private`, `o
 - **Models** (`src\app\models.rs`, `src\app\local_models.rs`, `src\gguf.rs`): cloud connections and local GGUF files.
 - **No local model** (`src\app\no_model.rs`, `src\model_download.rs`): the explanation in chat and catalog downloads in Service.
 - **Updates** (`src\update.rs`, `src\app\updates.rs`, `scripts\Apply-Update.ps1`).
+- **Dictation** (`src\app\dictation.rs`) records while the dictation hotkey is held, recognizes speech with the local STT worker, and asks the core to paste the text into the focused window.
 - **Localization** (`src\i18n.rs`) reads packs from `..\locales`.
 - **Graphics.** `scripts\make_icon.py` draws the icon, `paint_mark` in `src\draw.rs` draws the mark in the window. The land map comes from Natural Earth 110m (`assets\LICENSE-NaturalEarth.txt`).
 
