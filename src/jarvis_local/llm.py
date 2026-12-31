@@ -615,6 +615,15 @@ class OpenJarvisClient:
         if skills is not None and skills.offered:
             TOOL_SPECS = [*TOOL_SPECS, *skills.specs()]
             first = skills.first()
+        mcp = getattr(runtime, "mcp", None)
+        if mcp is not None:
+            try:
+                mcp.ensure(getattr(getattr(runtime, "web", None), "mode", ""), getattr(runtime, "confirm", None))
+                extra = mcp.specs()
+                if extra:
+                    TOOL_SPECS = [*TOOL_SPECS, *extra]
+            except Exception:
+                extra = []
         if route and route.tools and self._budget(localize_prompt(cloud_prompt(self._prompt(), route.label, True)), TOOL_SPECS)[0] < 800:
             route.tools = False
             route.notify(f"Окно модели {route.label} слишком мало для инструментов. Она ответит только текстом.")

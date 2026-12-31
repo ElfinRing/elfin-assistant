@@ -1,6 +1,6 @@
 import pytest
 
-from jarvis_local import learn, macros, memory, schedule, skills, tasks
+from jarvis_local import learn, macros, mcp, memory, schedule, skills, tasks
 
 
 @pytest.fixture(autouse=True)
@@ -14,6 +14,9 @@ def isolated_schedule(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(memory, "MEMORY_DIR", base / "memory")
     monkeypatch.setattr(learn, "MEMORY_DIR", base / "memory")
     monkeypatch.setattr(skills, "DB", base / "skills" / "registry.sqlite")
+    monkeypatch.setattr(mcp, "CONFIG_DIR", base / "config")
+    monkeypatch.setattr(mcp, "ROOT", base)
+    (base / "config").mkdir(parents=True, exist_ok=True)
     return db
 
 

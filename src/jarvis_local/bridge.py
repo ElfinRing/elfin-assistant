@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 
 from .chat_memory import MemoryKeeper
 from .cloud_models import ModelStore, SetupError
+from .mcp import McpError
 from .safety import session_locked
 from .docs import DOCS_DIR
 from .llm import clean_history
@@ -280,7 +281,7 @@ class Handler(BaseHTTPRequestHandler):
             }
             self._send(200, info)
             return
-        if path in {"/v1/lists", "/v1/models", "/v1/events"} and not self._owner_client():
+        if path in {"/v1/lists", "/v1/models", "/v1/mcp", "/v1/events"} and not self._owner_client():
             self._deny()
             return
         if path == "/v1/language":
@@ -291,6 +292,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if path == "/v1/models":
             self._send(200, STATE.session.models.snapshot())
+            return
+        if path == "/v1/mcp":
+            self._send(200, STATE.session.mcp.snapshot())
             return
         if path == "/v1/events":
             self._stream_events()
@@ -324,6 +328,9 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if path == "/v1/models":
                 self._models(body)
+                return
+            if path == "/v1/mcp":
+                self._mcp(body)
                 return
             if path == "/v1/utterance":
                 self._utterance(body, "window")
@@ -504,6 +511,24 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:  # noqa: BLE001
             log.info("ошибка настройки моделей: %s", type(exc).__name__)
             result = {"ok": False, "detail": "Не удалось выполнить операцию с моделями"}
+        self._send(200, result)
+
+    def _mcp(self, body: dict) -> None:
+        assert STATE is not None
+        if not self._trusted() or "application/json" not in (self.headers.get("Content-Type") or ""):
+            self._send(403, {"ok": False, "detail": "запрос отклонён"})
+            return
+        session = STATE.session
+        access = session.gate.access
+        try:
+            if access.locked_session or session_locked() or not access.owner_sid_ok():
+                raise McpError("Доступ заблокирован")
+            result = session.mcp.apply(body, session.web.mode, session.confirm)
+        except McpError as exc:
+            result = {"ok": False, "detail": str(exc)}
+        except Exception as exc:  # noqa: BLE001
+            log.info("ошибка настройки MCP: %s", type(exc).__name__)
+            result = {"ok": False, "detail": "Не удалось выполнить операцию с MCP"}
         self._send(200, result)
 
     def _utterance(self, body: dict, caller: str = "", done=None) -> None:

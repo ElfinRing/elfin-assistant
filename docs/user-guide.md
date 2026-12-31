@@ -98,11 +98,21 @@ The local model answers by default. Add cloud models in **Settings > Models**:
 
 Keys are encrypted with Windows DPAPI. Switch models with the button under the chat title. Before the first request to each provider, ELFIN asks for consent once: the provider receives your request, the chat history, tool results, and relevant facts from memory. If a cloud model is unavailable, the local model answers that request.
 
+## MCP servers
+
+Add a server in **Settings > MCP**. Choose **Local command** and enter the program and arguments, or **HTTP address** for a remote server. An optional token is encrypted with Windows DPAPI and is not stored in the server list or logs.
+
+After you save, ELFIN asks before the first connection, then shows whether the server connected and which tools it exposed. You can enable, disable, reconnect, and remove a server. A broken server does not stop the assistant or the built-in tools.
+
+The model sees MCP tool names, descriptions, and schemas when the selected model supports tool calling. If the model cannot call tools, ELFIN says so and does not pretend a call happened. A remote tool, or a local tool that writes files, sends data, or otherwise looks risky, asks for confirmation. MCP tools are never approved in advance.
+
+In **Offline** mode, remote MCP servers are not started and tool traffic is not sent off the machine. Local command servers and servers on this computer may still run. In **On request** and **Auto search**, a remote server can be used after the first connection is confirmed.
+
 ## Internet access and private mode
 
 **Settings > Internet access** has three modes:
 
-- **Offline**: ELFIN doesn't search the web, open websites, or download files. Cloud models aren't used and the startup update check is skipped.
+- **Offline**: ELFIN doesn't search the web, open websites, or download files. Cloud models aren't used, remote MCP servers aren't started, and the startup update check is skipped.
 - **On request** (default): ELFIN goes online only when you directly ask it to search, open a website, or download a file, for example "Search the web for …", "Go to the website …", or "Download …". If an answer needs current information, it offers to search and you can reply "yes".
 - **Auto search**: ELFIN may search the web and read pages on its own when an answer needs current information. It downloads files only when you ask.
 

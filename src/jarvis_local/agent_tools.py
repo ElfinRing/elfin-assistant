@@ -532,6 +532,7 @@ class ToolRuntime:
         self.route = None
         self.cloud_turn = False
         self.skills = None
+        self.mcp = None
         self.access = web_policy.Access()
 
     def ui_begin(self, text: str, history: list) -> None:
@@ -754,6 +755,19 @@ class ToolRuntime:
                 return {"ok": False, "detail": str(exc)}
         if self.skills is not None and self.skills.stopped():
             return {"ok": False, "detail": "пользователь остановил навык, другие действия в этом ответе не выполняются"}
+        if self.mcp is not None and str(name).startswith("mcp_"):
+            if self._ui is not None and self._ui.halted:
+                return {"ok": False, "detail": self._ui.halted}
+            self._declined = False
+            self._emit_action(name, "исполнение", tool_target(name, args))
+            try:
+                self.mcp.ensure(getattr(self.web, "mode", ""), self.confirm)
+                result = self.mcp.call(name, args, self)
+            except Exception as exc:
+                result = {"ok": False, "detail": str(exc)}
+            stage = "готово" if result.get("ok") else ("отменено" if self._declined or self._cancelled() else "ошибка")
+            self._emit_action(name, stage, tool_target(name, args, result))
+            return result
         handler = getattr(self, name, None)
         if handler is None or name.startswith("_") or name not in {item["function"]["name"] for item in TOOL_SPECS}:
             return {"ok": False, "detail": f"нет инструмента {name}"}

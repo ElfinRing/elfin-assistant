@@ -26,6 +26,7 @@ from .memory import MemoryStore
 from .safety import session_locked
 from .schedule import Scheduler
 from . import skills as skillmod
+from .mcp import Hub as McpHub
 from .skills import SkillError, SkillStore
 from .stt import VoskWake, WhisperSTT
 from .tasks import TaskCenter
@@ -113,6 +114,7 @@ class JarvisSession:
         self.web = WebModule()
         self.learn = LearningStore()
         self.skills = SkillStore()
+        self.mcp = McpHub()
         self.tasks = TaskCenter()
         self.scheduler = Scheduler()
         self.reminders = quick.Reminders(self.scheduler)
@@ -980,6 +982,7 @@ class JarvisSession:
                     runtime._ui.private = runtime.private = self._private()
                     runtime.reminders = getattr(self, "reminders", None)
                     runtime.skills = turn
+                    runtime.mcp = getattr(self, "mcp", None)
                     self.set_state("выполнение")
                     try:
                         answer = self.client._skill_only(text, runtime, found["tool"], None, cancel)
@@ -1021,6 +1024,7 @@ class JarvisSession:
             runtime.access = web_policy.Access(text, seen, followup=True)
         runtime._ui.private = runtime.private = self._private()
         runtime.reminders = getattr(self, "reminders", None)
+        runtime.mcp = getattr(self, "mcp", None)
         if self._skills_allowed():
             try:
                 runtime.skills = skillmod.Turn(self.skills, text, found, kind)
@@ -1146,6 +1150,12 @@ class JarvisSession:
         """`quiet` — окно восстанавливает уже выбранный режим, сообщать о нём не нужно."""
         before = self.web.mode
         self.web.set_mode(mode)
+        mcp = getattr(self, "mcp", None)
+        if mcp is not None:
+            try:
+                mcp.on_mode(mode)
+            except Exception as exc:  # noqa: BLE001
+                log.info("MCP не отключён: %s", exc)
         if mode != before and not quiet:
             self.notify(WEB_MODE_NOTICES[mode])
 

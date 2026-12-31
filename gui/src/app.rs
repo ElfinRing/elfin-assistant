@@ -45,6 +45,7 @@ mod help;
 mod language;
 mod live_turn;
 mod local_models;
+mod mcp_page;
 mod models;
 mod no_model;
 mod overview;
@@ -170,6 +171,7 @@ pub struct JarvisApp {
     memory: Vec<MemoryItem>,
     lessons: Vec<LessonItem>,
     skills: skills_page::SkillsPage,
+    mcp: mcp_page::McpPage,
     notices: Vec<Notice>,
     attachments: Vec<String>,
     chat_menu: chat_menu::ChatMenu,
@@ -348,6 +350,7 @@ impl JarvisApp {
             memory: Vec::new(),
             lessons: Vec::new(),
             skills: Default::default(),
+            mcp: Default::default(),
             notices: Vec::new(),
             attachments: Vec::new(),
             chat_menu: Default::default(),
@@ -3858,10 +3861,12 @@ impl JarvisApp {
 
     fn paint_settings(&mut self, ui: &mut egui::Ui, body: Rect) {
         page(ui, body, |ui| {
-            page_header(ui, "Настройки", "Модели, голос, звук, стиль общения, сеть и поведение окна.");
+            page_header(ui, "Настройки", "Модели, MCP, голос, звук, стиль общения, сеть и поведение окна.");
             scroll(ui, "settings-scroll", |ui| {
                 self.paint_language_card(ui);
                 self.paint_models_card(ui);
+                let ctx = ui.ctx().clone();
+                self.mcp.paint(ui, self.demo, &ctx);
                 card(ui, |ui| {
                     section(ui, "Общение", "");
                     ui.scope(|ui| {

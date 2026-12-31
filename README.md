@@ -45,6 +45,7 @@ And the best part: you don't have to send your data to the cloud for any of it. 
 | 👁️ **Computer vision** | Analyze what's on your screen, in app windows, and in images you paste into chat with the Vision profile and a compatible model. |
 | 🧠 **Long-term memory** | Keep important facts, conversation context, and proven ways of getting tasks done. |
 | 🧩 **Custom skills** | Turn repetitive actions into ready-made routines you launch with a single phrase. |
+| 🔌 **MCP servers** | Connect local or remote MCP servers in Settings. Their tools join ELFIN's own tools, and risky calls ask for confirmation. |
 | 🌐 **Internet access** | Look up current information and interact with websites when network access is allowed. |
 | ⏰ **Reminders and timers** | Create and manage reminders and set timers by voice. |
 | 🔐 **Owner recognition** | Enroll your voice to restrict who can run voice commands. |

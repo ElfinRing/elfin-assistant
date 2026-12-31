@@ -30,6 +30,7 @@ Open an issue on [GitHub](https://github.com/ElfinRing/elfin-assistant/issues) w
 | Elfin Vision | `vision.py` |
 | Elfin Memory | `memory.py`, `chat_memory.py`, `experience.py` |
 | Elfin Skills | `skills.py`, `gui\src\app\skills_page.rs` |
+| Elfin MCP | `mcp.py`, `gui\src\app\mcp_page.rs` |
 | Elfin Guard | `access.py`, `gate.py`, `peer.py`, `safety.py` |
 
 Internal names such as `jarvis_local`, `JARVIS_*`, and the model alias `jarvis35` come from the project's former name. Many comments in the code are in Russian.
@@ -112,6 +113,7 @@ Tests use temporary stores. `tests\conftest.py` and `tests\sandbox.py` hold test
 - `config\settings.toml`: limits for window automation (`max_gui_steps`, `max_gui_seconds`, `max_gui_stalls`) and the default for `confirm_text`.
 - `config\local.json` (optional, not committed): `blocked_dirs`, `blocked_dirs_reason`, `blocked_windows`, `memory_projects`, and `private_terms` that the package scan must reject.
 - `config\updates.json`: `repo`, `check_on_start`, `skipped`.
+- `config\mcp-servers.json` (optional, not committed): MCP server definitions without tokens. Tokens live in `secure\mcp` and are encrypted with DPAPI.
 - Runtime data lives in `runtime`, `memory`, `skills`, `secure`, and `logs`.
 
 ## Building the package
