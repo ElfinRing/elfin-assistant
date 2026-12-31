@@ -35,6 +35,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start.ps1    # я�
 - **Модели** (`src\app\models.rs`, `src\app\local_models.rs`, `src\gguf.rs`): облачные подключения и локальные файлы GGUF.
 - **Без локальной модели** (`src\app\no_model.rs`, `src\model_download.rs`): пояснение в чате и загрузка модели из каталога в разделе «Сервис».
 - **Обновления** (`src\update.rs`, `src\app\updates.rs`, `scripts\Apply-Update.ps1`).
+- **Диктовка** (`src\app\dictation.rs`) записывает речь, пока удерживается горячая клавиша, распознаёт её локальным процессом STT и просит ядро вставить текст в окно с фокусом.
 - **Локализация** (`src\i18n.rs`) читает пакеты из `..\locales`.
 - **Графика.** Значок рисует `scripts\make_icon.py`, знак в окне — `paint_mark` в `src\draw.rs`. Карта суши взята из Natural Earth 110m (`assets\LICENSE-NaturalEarth.txt`).
 

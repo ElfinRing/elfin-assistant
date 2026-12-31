@@ -51,6 +51,7 @@ mod no_model;
 mod overview;
 mod pc_panel;
 mod skills_page;
+mod dictation;
 mod startup;
 mod updates;
 use crate::chats::{ChatLine, ChatStore};
@@ -268,6 +269,7 @@ pub struct JarvisApp {
     local_models: local_models::LocalModels,
     no_model: no_model::NoModel,
     updates: updates::Updates,
+    dictation: dictation::DictationUi,
 }
 
 static TRAY_QUEUE: Mutex<Vec<TrayIconEvent>> = Mutex::new(Vec::new());
@@ -447,6 +449,7 @@ impl JarvisApp {
             local_models: Default::default(),
             no_model: Default::default(),
             updates: Default::default(),
+            dictation: Default::default(),
         };
         app.apply_visual();
         app.load_ui_prefs();
@@ -514,6 +517,7 @@ impl JarvisApp {
         }
         app.tray = build_tray();
         app.hotkeys = register_hotkeys();
+        app.bind_dictation_hotkey();
         install_tray_wake(&cc.egui_ctx);
         crate::orb_alpha::remember_hwnd_from_handle(cc);
         app
@@ -798,6 +802,7 @@ impl JarvisApp {
                 self.talk_profanity = profanity.into();
             }
         }
+        self.load_dictation_prefs(&value);
     }
 
     fn save_ui_prefs(&self) {
@@ -830,6 +835,12 @@ impl JarvisApp {
             "talk_emotion": self.talk_emotion,
             "talk_profanity": self.talk_profanity,
         });
+        let mut value = value;
+        if let (Some(base), Some(extra)) = (value.as_object_mut(), self.dictation_prefs().as_object()) {
+            for (key, item) in extra {
+                base.insert(key.clone(), item.clone());
+            }
+        }
         let _ = std::fs::write(ui_prefs_path(), value.to_string());
     }
 
@@ -1455,7 +1466,7 @@ impl JarvisApp {
         if !self.listen_session_active() || self.demo || !self.mic_enabled {
             return;
         }
-        if self.listening || self.listen_rx.is_some() || self.busy || self.enroll_busy {
+        if self.listening || self.listen_rx.is_some() || self.busy || self.enroll_busy || self.dictation_busy() {
             return;
         }
         if self.is_speaking() || self.duplex_holds_mic() {
@@ -1497,7 +1508,7 @@ impl JarvisApp {
     }
 
     fn watch_listen(&mut self) {
-        if !self.listening || self.listen_rx.is_some() {
+        if !self.listening || self.listen_rx.is_some() || self.dictation_busy() {
             return;
         }
         if !self.listen_session_active() || self.listen_stop.load(Ordering::Relaxed) {
@@ -2049,6 +2060,10 @@ impl JarvisApp {
             }
         }
         while let Ok(event) = GlobalHotKeyEvent::receiver().try_recv() {
+            if self.dictation.hotkey_id == Some(event.id) {
+                self.on_dictation_hotkey(event.state);
+                continue;
+            }
             if event.state != HotKeyState::Pressed {
                 continue;
             }
@@ -2175,6 +2190,7 @@ impl eframe::App for JarvisApp {
         self.poll_updates();
         self.poll_duplex();
         self.poll_listen();
+        self.poll_dictation(ctx);
         self.poll_server();
         self.tick(dt);
         self.handle_shortcuts(ctx);
@@ -3901,6 +3917,8 @@ impl JarvisApp {
                         }
                     });
                 });
+
+                self.paint_dictation_settings(ui);
 
                 self.paint_enroll(ui);
 

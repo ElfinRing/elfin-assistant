@@ -20,7 +20,7 @@ Add `--model <id>`, `--skip-models` to install the model later, `--no-desktop-sh
 
 Start ELFIN with the ELFIN shortcut or `gui\dist\elfin.exe`. The window starts the model and services and shows the progress. Starting it again brings up the window that is already open. When you fully exit, the servers stop. You can change this in **Settings > Stop servers on exit**.
 
-Shortcuts: `Ctrl+K` jumps to a section, `F11` toggles full screen, `Ctrl+Shift+Space` switches to the floating orb, `Esc` goes back.
+Shortcuts: `Ctrl+K` jumps to a section, `F11` toggles full screen, `Ctrl+Shift+Space` switches to the floating orb, `Ctrl+Shift+D` starts dictation while held, `Esc` goes back.
 
 Drag the edges and corners to resize the window; page content fills the whole width. The minimum size is 960×640. Double-click the title bar or use the button in the top right corner to maximize. ELFIN remembers the size and restores it on the next start. **Collapse menu** folds the side menu.
 
@@ -35,6 +35,14 @@ The Windows account used to install ELFIN, or to start it for the first time, be
 Voice enrollment is optional. Until you enroll, ELFIN responds to any voice. To accept only your voice commands, open **Settings > Enroll voice** and say 8 phrases.
 
 Messages typed in the window run immediately. To confirm each one, turn on **Settings > Confirm every message**. Risky actions always require confirmation. If another program on this computer sends ELFIN a request, it runs only after you confirm it in the window. ELFIN never asks for your Windows password or PIN.
+
+## Dictation
+
+Dictation is separate from assistant commands. Hold `Ctrl+Shift+D`, speak, and release the key. A small indicator shows that ELFIN is listening. Speech is recognized locally in the current ELFIN language, and the text is pasted into the window that has focus. The previous clipboard content is restored when Windows allows it.
+
+You can turn dictation off, change the hotkey, or switch to press-to-start and press-to-stop in **Settings**. Recording also stops if the key is released, dictation is turned off, or the recording reaches one minute. If there is no microphone or speech is not recognized, ELFIN shows an error and pastes nothing. Dictation does not paste into password windows, terminals, or other protected windows, and it cannot confirm a pending assistant action. In private mode the transcript is not saved to chat or memory.
+
+The spoken command "dictate …" still asks for confirmation before the assistant types the given text.
 
 ## Commands
 

@@ -18,7 +18,7 @@ from .safety import session_locked
 from .docs import DOCS_DIR
 from .llm import clean_history
 from .logutil import setup_logging
-from . import i18n, peer
+from . import dictation, i18n, peer
 from .paths import BRIDGE_PORT, REPORTS_DIR, RUNTIME_DIR
 from .session import JarvisSession
 
@@ -406,6 +406,12 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if path == "/v1/enroll":
                 self._send(200, self._enroll(body))
+                return
+            if path == "/v1/dictation":
+                self._send(200, dictation.insert_text(
+                    str(body.get("text") or ""),
+                    confirm_open=body.get("confirm_open") is True,
+                ))
                 return
             if path == "/v1/context":
                 STATE.select_chat(body)
