@@ -178,7 +178,7 @@ function T([string]$Text, [int]$Depth = 0) {
 
 # Название, расшифровка и девиз в начале установки.
 function Write-JarvisBrand([string]$Indent = '') {
-    Write-Host "${Indent}ELFIN 0.1.0 — Executive Local Framework for Intelligent Navigation" -ForegroundColor Cyan
+    Write-Host "${Indent}ELFIN 0.1.1 — Executive Local Framework for Intelligent Navigation" -ForegroundColor Cyan
     if (-not $script:JarvisLang) { Write-Host "${Indent}Исполнительная локальная система интеллектуальной навигации" }
     Write-Host "${Indent}Автономный интеллект рабочего стола. Локально. Приватно. Умно. Автономно."
     Write-Host "${Indent}Copyright 2026 Ilya Ring"

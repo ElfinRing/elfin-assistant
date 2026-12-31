@@ -1,6 +1,6 @@
 ﻿# Запись Элфина в списке установленных программ Windows и учёт созданных ярлыков.
 
-$script:ElfinVersion = '0.1.0'
+$script:ElfinVersion = '0.1.1'
 $script:ElfinPublisher = 'Ilya Ring'
 
 function Get-ElfinPlaces {

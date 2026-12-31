@@ -469,7 +469,7 @@ class Session:
         result = self.transport.request("initialize", {
             "protocolVersion": PROTOCOL,
             "capabilities": {},
-            "clientInfo": {"name": "ELFIN", "version": "0.1.0"},
+            "clientInfo": {"name": "ELFIN", "version": "0.1.1"},
         })
         if not isinstance(result, dict):
             raise McpError("сервер MCP не принял подключение")

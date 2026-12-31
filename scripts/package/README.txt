@@ -1,10 +1,10 @@
-ELFIN 0.1.0 (Elfin AI) — локальный голосовой помощник для Windows
+ELFIN 0.1.1 (Elfin AI) — локальный голосовой помощник для Windows
 Executive Local Framework for Intelligent Navigation
 (Исполнительная локальная система интеллектуальной навигации)
 Autonomous Desktop Intelligence. Локально. Приватно. Умно. Автономно.
 
 Установка
-1. Дважды щёлкните Elfin-Setup-0.1.0.exe.
+1. Дважды щёлкните Elfin-Setup-0.1.1.exe.
 2. Выберите язык и нажмите «Далее». Позже язык можно сменить
    в разделе «Настройки».
 3. Дождитесь, пока файлы распакуются и откроется окно установки.
@@ -18,7 +18,7 @@ Autonomous Desktop Intelligence. Локально. Приватно. Умно. �
 Если загрузка прервалась, запустите установку ещё раз: она продолжится.
 
 Установка без окна (в PowerShell):
-  Start-Process .\Elfin-Setup-0.1.0.exe -Wait -ArgumentList '--quiet --target C:\Elfin --lang ru'
+  Start-Process .\Elfin-Setup-0.1.1.exe -Wait -ArgumentList '--quiet --target C:\Elfin --lang ru'
 Журнал: %TEMP%\elfin-install.log
 Ключ --skip-models откладывает установку языковой модели.
 

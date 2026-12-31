@@ -73,7 +73,7 @@ def test_custom_pack_keeps_plain_matching():
 
 def test_single_version():
     v = jarvis_local.__version__
-    assert v == "0.1.0"
+    assert v == "0.1.1"
     assert tomllib.loads((ROOT / "gui" / "Cargo.toml").read_text("utf-8"))["package"]["version"] == v
     assert tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]["version"] == v
     for f in ("scripts/language.ps1", "scripts/package/README.txt", "scripts/package/README.en.txt"):
