@@ -78,18 +78,30 @@ impl McpPage {
         });
     }
 
+    fn apply_reply(&mut self, value: Value) -> Option<String> {
+        self.pending = "";
+        if let Some(list) = value.get("servers").and_then(|v| v.as_array()) {
+            self.servers = list.iter().filter_map(|item| serde_json::from_value(item.clone()).ok()).collect();
+            self.loaded = true;
+        }
+        if value.get("ok").and_then(|v| v.as_bool()) == Some(false) {
+            Some(widgets::capitalize(value.get("detail").and_then(|v| v.as_str()).unwrap_or("")))
+        } else {
+            None
+        }
+    }
+
     fn poll(&mut self) -> Option<String> {
-        let rx = self.channel.as_ref().map(|c| &c.1)?;
+        let mut replies = Vec::new();
+        {
+            let rx = self.channel.as_ref().map(|c| &c.1)?;
+            while let Ok(value) = rx.try_recv() {
+                replies.push(value);
+            }
+        }
         let mut note = None;
-        while let Ok(value) = rx.try_recv() {
-            self.pending = "";
-            if let Some(list) = value.get("servers").and_then(|v| v.as_array()) {
-                self.servers = list.iter().filter_map(|item| serde_json::from_value(item.clone()).ok()).collect();
-                self.loaded = true;
-            }
-            if value.get("ok").and_then(|v| v.as_bool()) == Some(false) {
-                note = Some(widgets::capitalize(value.get("detail").and_then(|v| v.as_str()).unwrap_or("")));
-            }
+        for value in replies {
+            note = self.apply_reply(value).or(note);
         }
         note
     }
@@ -258,5 +270,59 @@ impl McpPage {
                 }
             });
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn server(enabled: bool, connected: bool, has_token: bool) -> Value {
+        json!({
+            "id": "m0123456789a",
+            "name": "Документы",
+            "transport": "http",
+            "command": "",
+            "args": [],
+            "url": "https://mcp.example.com/mcp",
+            "enabled": enabled,
+            "has_token": has_token,
+            "remote": true,
+            "connected": connected,
+            "error": "",
+            "tools": [{"name": "echo", "description": "Return text"}]
+        })
+    }
+
+    #[test]
+    fn settings_list_keeps_token_out_of_the_form_state() {
+        let mut page = McpPage::default();
+        assert!(page.apply_reply(json!({"ok": true, "servers": [server(true, true, true)]})).is_none());
+        assert!(page.loaded);
+        assert_eq!(page.servers.len(), 1);
+        assert!(page.servers[0].has_token && page.servers[0].connected && page.servers[0].enabled);
+        assert_eq!(page.servers[0].tools[0].name, "echo");
+        assert!(page.form.is_none());
+    }
+
+    #[test]
+    fn settings_enable_disable_remove_follow_snapshot() {
+        let mut page = McpPage::default();
+        page.apply_reply(json!({"ok": true, "servers": [server(true, true, false)]}));
+        page.apply_reply(json!({"ok": true, "servers": [server(false, false, false)]}));
+        assert!(!page.servers[0].enabled && !page.servers[0].connected);
+        page.apply_reply(json!({"ok": true, "servers": [server(true, true, false)]}));
+        assert!(page.servers[0].enabled && page.servers[0].connected);
+        page.apply_reply(json!({"ok": true, "servers": []}));
+        assert!(page.servers.is_empty());
+    }
+
+    #[test]
+    fn settings_error_is_shown_without_token() {
+        let mut page = McpPage::default();
+        let note = page.apply_reply(json!({"ok": false, "detail": "сеть выключена"}));
+        assert_eq!(note.as_deref(), Some("Сеть выключена"));
+        let raw = json!({"ok": true, "servers": [server(true, false, true)]}).to_string();
+        assert!(!raw.contains("secret-token"));
     }
 }

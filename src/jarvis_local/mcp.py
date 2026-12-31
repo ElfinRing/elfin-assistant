@@ -662,6 +662,8 @@ class Hub:
             if old and _origin(old) != _origin(server):
                 server["seen"] = False
                 self._drop(sid)
+                # Кэш токена привязан к старому адресу: иначе он уйдёт на новый сервер.
+                self._tokens.pop(sid, None)
             self.servers[sid] = server
             if token:
                 self._put_token(sid, token)
